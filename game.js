@@ -5373,23 +5373,10 @@
 		}
 	};
 	// src/offline.js
-	async function registerOffline(onUpdate) {
-		if (isPortableHTML) return;
-		// sw.js is no longer shipped in the deployed build; this hook stays for
-		// local source builds that still provide one.
-		if (!(("serviceWorker" in navigator))) return;
-		try {
-			const probe = await fetch("sw.js", { method: "HEAD" });
-			if (!probe.ok) return;
-			const registration = await navigator.serviceWorker.register(`./sw.js`);
-			if (registration.waiting) onUpdate();
-			registration.addEventListener("updatefound", () => {
-				const worker = registration.installing;
-				worker?.addEventListener("statechange", () => {
-					if (worker.state === "installed" && navigator.serviceWorker.controller) onUpdate();
-				});
-			});
-		} catch {}
+	// This build ships no service worker: assets are already local and caching is
+	// handled by HTTP headers, so offline mode is intentionally disabled.
+	async function registerOffline() {
+		return;
 	}
 	async function downloadOffline(progress) {
 		if (isPortableHTML) {
