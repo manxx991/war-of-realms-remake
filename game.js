@@ -5373,58 +5373,19 @@
 		}
 	};
 	// src/offline.js
-	// This build ships no service worker: assets are already local and caching is
-	// handled by HTTP headers, so offline mode is intentionally disabled.
-	async function registerOffline() {
-		return;
-	}
-	async function downloadOffline(progress) {
-		if (isPortableHTML) {
-			progress(1, 1);
-			return;
-		}
-		if (!("serviceWorker" in navigator) || false) throw new Error("Mode offline tidak tersedia pada build ini. Gunakan Ekspor/Impor progres untuk berpindah perangkat.");
-		const worker = (await new Promise((resolve, reject) => {
-			const timer = setTimeout(() => reject(/* @__PURE__ */ new Error("Layanan offline belum siap. Periksa koneksi lalu muat ulang.")), 15e3);
-			navigator.serviceWorker.ready.then((value) => {
-				clearTimeout(timer);
-				resolve(value);
-			}, (error) => {
-				clearTimeout(timer);
-				reject(error);
-			});
-		})).active;
-		if (!worker) throw new Error("Layanan offline belum siap. Muat ulang dan coba lagi.");
-		return new Promise((resolve, reject) => {
-			const channel = new MessageChannel();
-			const timer = setTimeout(() => {
-				channel.port1.close();
-				reject(/* @__PURE__ */ new Error("Unduhan melewati batas waktu. Periksa koneksi lalu coba lagi."));
-			}, 18e4);
-			channel.port1.onmessage = ({ data }) => {
-				if (data.error) {
-					clearTimeout(timer);
-					channel.port1.close();
-					reject(new Error(data.error));
-				} else if (data.complete) {
-					clearTimeout(timer);
-					channel.port1.close();
-					resolve();
-				} else progress(data.done, data.total);
-			};
-			worker.postMessage({ type: "DOWNLOAD_OFFLINE" }, [channel.port2]);
-		});
-	}
-	async function activateUpdate() {
-		if (isPortableHTML) {
-			window.location.reload();
-			return;
-		}
-		const registration = await navigator.serviceWorker.getRegistration();
-		if (registration?.waiting) {
-			navigator.serviceWorker.addEventListener("controllerchange", () => window.location.reload(), { once: true });
-			registration.waiting.postMessage({ type: "ACTIVATE_UPDATE" });
-		} else window.location.reload();
+	// This build ships no service worker and no offline cache. Older clients may
+	// still hold the cache-first worker from the previous Vite build, so it is
+	// unregistered and its caches are cleared on boot.
+	async function retireLegacyOfflineCache() {
+		try {
+			if (!("serviceWorker" in navigator)) return;
+			const registrations = await navigator.serviceWorker.getRegistrations();
+			for (const registration of registrations)
+				if (registration.active?.scriptURL.endsWith("/sw.js") || registration.installing || registration.waiting)
+					await registration.unregister();
+			const keys = await caches.keys();
+			for (const key of keys) if (key.startsWith("wor-remake-")) await caches.delete(key);
+		} catch {}
 	}
 	// src/App.js
 	var store = new ProgressStore({
@@ -5484,7 +5445,7 @@
 			this.headingRef = { current: null };
 			this.render();
 			this.motionSignature = this.motionKey();
-			registerOffline(() => this.setState("updateAvailable", true));
+			retireLegacyOfflineCache();
 		}
 		setState(name, update) {
 			const value = typeof update === "function" ? update(this.state[name]) : update;
@@ -5993,7 +5954,7 @@
 				role: "tabpanel",
 				"aria-labelledby": "settings-tab-progress",
 				hidden: settingsTab !== "progress"
-			}, element("h2", null, "Progres & offline"), element("p", null, isPortableHTML ? "Paket HTML dapat dimainkan tanpa server atau internet. Simpan seluruh folder game. Ekspor progres sebelum pindah perangkat atau browser." : "Progres tersimpan di browser ini. Unduh cadangan sebelum pindah perangkat atau menghapus data browser."), element("div", { className: "settings-buttons" }, element("button", {
+			}, element("h2", null, "Progres & cadangan"), element("p", null, isPortableHTML ? "Paket HTML dapat dimainkan tanpa server atau internet. Simpan seluruh folder game. Ekspor progres sebelum pindah perangkat atau browser." : "Progres tersimpan di browser ini. Ekspor cadangan sebelum pindah perangkat atau menghapus data browser."), element("div", { className: "settings-buttons" }, element("button", {
 				className: "secondary",
 				onClick: () => downloadJSON(save, "war-of-realms-save.json")
 			}, element(Icon, { name: "download" }), "Ekspor progres"), element("button", {
@@ -6010,24 +5971,6 @@
 				"aria-label": "File progres JSON",
 				onChange: (e) => void importSave(e.target.files?.[0])
 			}), element("button", {
-				className: "secondary",
-				disabled: offlineBusy || isPortableHTML,
-				onClick: async () => {
-					setOfflineBusy(true);
-					setOfflineStatus("Menyiapkan unduhan…");
-					try {
-						await downloadOffline((done, total) => setOfflineStatus(`Mengunduh ${done}/${total} berkas…`));
-						setOfflineStatus("Siap offline. Seluruh campaign tersedia di perangkat ini.");
-					} catch (e) {
-						setOfflineStatus(e instanceof Error ? e.message : "Unduhan gagal. Coba lagi saat terhubung.");
-					} finally {
-						setOfflineBusy(false);
-					}
-				}
-			}, element(Icon, { name: "download" }), isPortableHTML ? "Paket HTML tersedia offline" : offlineBusy ? "Mengunduh…" : "Unduh untuk offline")), offlineStatus && element("p", { role: "status" }, offlineStatus), updateAvailable && element("button", {
-				className: "primary",
-				onClick: () => void activateUpdate().catch(() => setNotice("Pembaruan belum siap. Periksa koneksi dan coba lagi."))
-			}, "Muat versi terbaru"), element("button", {
 				className: "danger-text",
 				onClick: () => ask("Reset seluruh progres remake?", "Level, emas, upgrade, dan pengaturan remake akan direset. Data game lama pada key terpisah tidak dihapus.", "Reset progres", () => {
 					store.reset();
@@ -6035,7 +5978,7 @@
 					setSelected(1);
 					setNotice("Progres remake direset.");
 				})
-			}, "Reset progres remake"), save.legacy && element("div", { className: "legacy-archive" }, element("h3", null, "Arsip game sebelumnya"), element("p", null, "Level terbuka: ", save.legacy.maxLevel, " · Bintang:", " ", Object.values(save.legacy.stars).reduce((a, b) => a + b, 0)))), element("section", {
+			}, "Reset progres remake")), save.legacy && element("div", { className: "legacy-archive" }, element("h3", null, "Arsip game sebelumnya"), element("p", null, "Level terbuka: ", save.legacy.maxLevel, " · Bintang:", " ", Object.values(save.legacy.stars).reduce((a, b) => a + b, 0)))), element("section", {
 				className: "settings-panel keyboard-panel",
 				id: "settings-panel-controls",
 				role: "tabpanel",
