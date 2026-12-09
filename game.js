@@ -5375,8 +5375,12 @@
 	// src/offline.js
 	async function registerOffline(onUpdate) {
 		if (isPortableHTML) return;
-		if (!("serviceWorker" in navigator) || false) return;
+		// sw.js is no longer shipped in the deployed build; this hook stays for
+		// local source builds that still provide one.
+		if (!(("serviceWorker" in navigator))) return;
 		try {
+			const probe = await fetch("sw.js", { method: "HEAD" });
+			if (!probe.ok) return;
 			const registration = await navigator.serviceWorker.register(`./sw.js`);
 			if (registration.waiting) onUpdate();
 			registration.addEventListener("updatefound", () => {
@@ -5392,7 +5396,7 @@
 			progress(1, 1);
 			return;
 		}
-		if (!("serviceWorker" in navigator) || false) throw new Error("Mode offline tersedia pada build produksi (npm run preview), bukan server pengembangan.");
+		if (!("serviceWorker" in navigator) || false) throw new Error("Mode offline tidak tersedia pada build ini. Gunakan Ekspor/Impor progres untuk berpindah perangkat.");
 		const worker = (await new Promise((resolve, reject) => {
 			const timer = setTimeout(() => reject(/* @__PURE__ */ new Error("Layanan offline belum siap. Periksa koneksi lalu muat ulang.")), 15e3);
 			navigator.serviceWorker.ready.then((value) => {
