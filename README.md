@@ -2,58 +2,62 @@
 
 Game strategi satu jalur berbahasa Indonesia. Susun lima pasukan, kelola mana, lindungi benteng sendiri, dan hancurkan benteng musuh untuk menaklukkan sepuluh sektor. Kuis opsional memberi tambahan mana atau memperbaiki benteng.
 
-Game dibuat dengan **HTML, CSS, dan JavaScript biasa**. Antarmuka menggunakan DOM browser, sedangkan pertempuran digambar pada Canvas 2D dengan simulasi fixed-step. Vite digunakan saat pengembangan dan pembuatan build. Pemain tidak perlu memasang Node.js, membuat akun, atau terhubung ke backend.
-
-Panduan ini tersedia di folder sumber dan di samping `index.html` pada kedua paket distribusi.
+Game dibuat hanya dengan **HTML, CSS, dan JavaScript biasa**. Tidak ada bundler, tidak ada package manager, tidak ada proses build. Buka `index.html` dan game berjalan. Aset gambar disimpan sebagai berkas `.webp` di `assets/`.
 
 ## Daftar isi
 
-- [Memilih paket](#1-memilih-paket)
-- [Mulai bermain](#2-mulai-bermain)
-- [Aturan dan fitur](#3-aturan-dan-fitur)
-- [Kontrol, jeda, dan suara](#4-kontrol-jeda-dan-suara)
-- [Menyimpan dan memindahkan progres](#5-menyimpan-dan-memindahkan-progres)
-- [Pengembangan dari sumber](#6-pengembangan-dari-sumber)
-- [Deploy ke hosting](#7-deploy-ke-hosting)
-- [Offline, pembaruan, dan rollback](#8-offline-pembaruan-dan-rollback)
-- [Pengujian dan status verifikasi](#9-pengujian-dan-status-verifikasi)
-- [Struktur proyek](#10-struktur-proyek)
-- [Mengatasi masalah](#11-mengatasi-masalah)
-- [Kredit dan lisensi](#12-kredit-dan-lisensi)
+- [Struktur berkas](#struktur-berkas)
+- [Mulai bermain](#mulai-bermain)
+- [Aturan dan fitur](#aturan-dan-fitur)
+- [Kontrol, jeda, dan suara](#kontrol-jeda-dan-suara)
+- [Menyimpan dan memindahkan progres](#menyimpan-dan-memindahkan-progres)
+- [Deploy ke hosting](#deploy-ke-hosting)
+- [Mengatasi masalah](#mengatasi-masalah)
+- [Kredit dan lisensi](#kredit-dan-lisensi)
 
-## 1. Memilih paket
+## Struktur berkas
 
-| Paket/folder | Kegunaan | Cara memakai |
-|---|---|---|
-| `WAR-OF-REALMS-HTML.zip` | Bermain langsung tanpa server | Ekstrak ZIP, lalu buka `HTML/index.html` |
-| `WAR-OF-REALMS-HOSTING.zip` | Dipublikasikan di hosting statis | Ekstrak isi ZIP ke root situs; `index.html` berada langsung di root ZIP |
-| `HTML/` | Hasil build HTML portable | Salin seluruh folder bersama asetnya |
-| `dist/` | Hasil build web produksi | Upload seluruh isinya ke hosting |
-| Proyek sumber | Mengubah game dan membuat build baru | Gunakan Node.js dan langkah pengembangan di bawah |
+```
+index.html            halaman utama, memuat style.css dan game.js
+style.css             seluruh tampilan; font sudah tertanam sebagai data URI
+game.js               logika permainan (DOM UI + Canvas 2D, fixed-step)
+icon.svg              ikon situs
+vercel.json           aturan cache dan header untuk Vercel
+assets/background/    langit, midground, dan medan tempur
+assets/buildings/     benteng pemain dan benteng lawan
+assets/heroes/        sprite pasukan pemain
+assets/enemies/       sprite pasukan lawan
+assets/bosses/        Raja Rawa dan Naga Senja
+assets/levels/        10 latar medan tempur
+assets/royal-ui/      panel, peta, plakat judul, potret
+assets/vfx/           efek dan proyektil
+```
 
-Kedua ZIP berisi panduan ini, panduan tambahan dalam `docs/`, dan lisensi dalam `licenses/`. Paket distribusi tidak memuat seluruh sumber, alat pengembangan, atau laporan pengujian mentah.
+Hanya ada tiga berkas sumber: HTML, CSS, dan JS. Sisanya aset gambar dan konfigurasi hosting. Tidak ada `package.json`, `node_modules`, service worker, atau manifest offline.
 
-## 2. Mulai bermain
+Font (Cinzel, EB Garamond, Press Start 2P, Work Sans) disematkan langsung di `style.css` sebagai `data:` URI, jadi tidak ada berkas font terpisah.
 
-### Dari paket HTML
+## Mulai bermain
 
-1. Ekstrak `WAR-OF-REALMS-HTML.zip` terlebih dahulu.
-2. Buka `HTML/index.html` menggunakan Chrome atau Edge.
-3. Simpan semua berkas di folder `HTML/` bersama-sama. Membagikan `index.html` saja tidak cukup.
+### Dari berkas lokal
 
-Paket HTML sudah membawa CSS, JavaScript, font, latar, medan, sprite, dan audio sintetis. Tidak perlu npm, server, atau internet. Pada HP, pengelola berkas tertentu hanya menampilkan pratinjau HTML dan membatasi berkas pendamping; gunakan versi hosting jika browser tidak dapat membuka paket lokal dengan benar.
+1. Unduh atau clone repositori ini.
+2. Klik dua kali `index.html`, lalu buka dengan Chrome atau Edge.
+3. Tidak perlu server, npm, atau internet.
 
-### Dari situs game
+Simpan seluruh folder bersama-sama. Jika browser memblokir permainan dari `file://`, jalankan server statis sederhana dari folder ini:
 
-1. Buka alamat situs game di browser.
-2. Tekan **Play**, pilih sektor pada peta, lalu siapkan pasukan.
-3. Isi lima slot deck dengan pasukan yang sudah terbuka dan mulai pertempuran.
-4. Panggil pasukan sesuai mana yang tersedia, gunakan skill, dan lindungi benteng.
-5. Setelah menang, gunakan emas untuk peningkatan dan lanjutkan sektor berikutnya.
+```
+python -m http.server 8080
+```
 
-Gunakan posisi **landscape/mendatar** untuk pertempuran di HP. Musik dan efek suara mulai setelah interaksi pertama karena aturan browser. Progres situs dan HTML lokal dapat berada di penyimpanan yang berbeda; pindahkan melalui ekspor/impor.
+Lalu buka `http://127.0.0.1:8080`.
 
-## 3. Aturan dan fitur
+### Dari hosting
+
+Buka URL hasil deploy. Tidak ada langkah tambahan.
+
+## Aturan dan fitur
 
 ### Pertempuran
 
@@ -97,7 +101,7 @@ Boss **Raja Rawa** muncul pada sektor 5 dan **Naga Senja** pada sektor 10. Pada 
 
 Emas digunakan untuk meningkatkan unit dan benteng. Batas tier dimulai dari 2, naik menjadi 3 setelah sektor 3, 4 setelah sektor 6, dan 5 setelah sektor 9. Fitur pengembalian emas memungkinkan alokasi ulang peningkatan; periksa ringkasan sebelum mengonfirmasi.
 
-## 4. Kontrol, jeda, dan suara
+## Kontrol, jeda, dan suara
 
 | Kontrol | Fungsi |
 |---|---|
@@ -119,7 +123,7 @@ Pergantian tab atau hilangnya fokus menjeda pertempuran; lanjutkan secara ekspli
 
 Pengaturan menyediakan volume musik dan efek suara terpisah serta pengurangan gerak. Ada lima tema musik: lobby, battle, boss, kemenangan, dan kekalahan. Tema boss aktif selama boss hidup; setelah boss kalah, tema kembali ke battle. Musik merendah saat jeda atau kuis.
 
-## 5. Menyimpan dan memindahkan progres
+## Menyimpan dan memindahkan progres
 
 Game menyimpan progres di browser: sektor, bintang, emas, peningkatan, dan pengaturan. Penyimpanan bergantung pada browser dan alamat situs, termasuk port. Browser lain, domain baru, mode privat, atau pemindahan berkas lokal dapat memakai tempat penyimpanan berbeda.
 
@@ -127,7 +131,7 @@ Game menyimpan progres di browser: sektor, bintang, emas, peningkatan, dan penga
 
 1. Buka **Pengaturan → Progres & offline**.
 2. Pilih **Ekspor progres** dan simpan berkas JSON di tempat aman.
-3. Lakukan sebelum mengganti perangkat/domain/browser, memindahkan folder HTML, atau menghapus data situs.
+3. Lakukan sebelum mengganti perangkat/domain/browser, memindahkan folder, atau menghapus data situs.
 
 ### Memulihkan atau memindahkan
 
@@ -137,200 +141,36 @@ Game menyimpan progres di browser: sektor, bintang, emas, peningkatan, dan penga
 
 Cadangan divalidasi sebelum impor. Jika penyimpanan browser tidak tersedia, game dapat berjalan dengan penyimpanan sementara di memori; ekspor sebelum menutup halaman.
 
-Untuk pengembang: key aktif adalah `warOfRealms.save.v1`, dengan backup `warOfRealms.save.v1.backup`, schema `1`, campaign `remake-1`. Schema yang tidak dikenal tidak ditimpa. Save lama `war_of_realms_unlocked_level` dan `war_of_realms_stars` dapat dijadikan arsip pencapaian setelah konfirmasi; campaign remake dimulai dari sektor 1. Lihat [panduan ekspor progres lama](docs/LEGACY-EXPORT.md).
+Untuk pengembang: key aktif adalah `warOfRealms.save.v1`, dengan backup `warOfRealms.save.v1.backup`, schema `1`, campaign `remake-1`. Schema yang tidak dikenal tidak ditimpa.
 
-## 6. Pengembangan dari sumber
+## Deploy ke hosting
 
-Bagian ini memerlukan proyek sumber lengkap, bukan hanya ZIP distribusi. Gunakan Node.js **22.12+**; proyek juga telah dijalankan pada Node.js 24. Di Windows PowerShell, gunakan `npm.cmd` agar tidak terhalang kebijakan `npm.ps1`. Di macOS/Linux, ganti dengan `npm`.
+Repositori ini adalah situs statis tanpa proses build.
 
-### Instalasi dan server pengembangan
+### Vercel
 
-Jalankan dari folder utama proyek:
+1. Hubungkan repositori ke Vercel.
+2. Framework preset: **Other**. Build command: kosong. Output directory: kosong (root repositori).
+3. `vercel.json` sudah mengatur cache: aset gambar di-cache satu tahun sebagai `immutable`, `index.html` selalu divalidasi ulang, `style.css` dan `game.js` di-cache satu jam.
 
-```powershell
-npm.cmd ci
-npm.cmd run dev -- --host 127.0.0.1
-```
+Setiap push ke `main` memicu deploy baru.
 
-Buka alamat yang ditampilkan Vite, biasanya `http://127.0.0.1:5173`. Jika port sedang digunakan, Vite dapat memilih port lain.
+### Hosting statis lain
 
-Untuk mencoba di HP melalui Wi-Fi yang sama:
+Unggah seluruh isi repositori ke root situs. Pastikan `index.html` berada di root. Tidak ada konfigurasi server khusus; semua path aset relatif.
 
-```powershell
-npm.cmd run dev -- --host 0.0.0.0
-```
+## Mengatasi masalah
 
-Buka alamat **Network** yang ditampilkan Vite dari HP. Pastikan firewall mengizinkan koneksi lokal. Alamat HTTP LAN ini untuk pengembangan; service worker/offline memerlukan HTTPS atau localhost dan build produksi.
-
-### Build produksi web
-
-```powershell
-npm.cmd run build
-npm.cmd run preview -- --host 127.0.0.1 --port 4173
-```
-
-Hasil ada di `dist/`; preview tersedia di `http://127.0.0.1:4173`. Build menyiapkan manifest offline dan service worker.
-
-### Build HTML portable
-
-```powershell
-npm.cmd run build:html
-```
-
-Hasil ada di `HTML/`. Buka `HTML/index.html` untuk menguji versi tanpa server. `sprites.js` membawa data gambar agar Canvas dapat membaca sprite saat menggunakan berkas lokal.
-
-Edit `src/`, `public/`, atau berkas sumber lain, kemudian buat ulang build. Perubahan langsung pada `dist/` dan `HTML/` akan tertimpa. Kedua proses build menyalin README dan tiga panduan tambahan secara otomatis.
-
-### Membuat ZIP distribusi
-
-Setelah menjalankan kedua build, buat ZIP dari folder utama proyek:
-
-```powershell
-Compress-Archive -Path .\dist\* -DestinationPath .\WAR-OF-REALMS-HOSTING.zip -Force
-Compress-Archive -LiteralPath .\HTML -DestinationPath .\WAR-OF-REALMS-HTML.zip -Force
-```
-
-ZIP hosting harus berisi `index.html` langsung pada root. ZIP HTML mempertahankan folder `HTML/`. Nama yang sama akan mengganti ZIP sebelumnya.
-
-## 7. Deploy ke hosting
-
-Gunakan hosting statis yang menyajikan HTML, CSS, JavaScript, gambar, dan font melalui **HTTPS**. Tidak diperlukan database, backend, kunci API, atau Node.js pada server produksi.
-
-1. Siapkan `WAR-OF-REALMS-HOSTING.zip` dari build terbaru.
-2. Ekstrak isinya ke document root, misalnya `public_html/`, atau ikuti fasilitas upload ZIP hosting.
-3. Pastikan `index.html` langsung berada di root situs, bukan di dalam folder tambahan `dist/`.
-4. Buka alamat HTTPS dan periksa game dari desktop serta HP.
-
-Struktur hasil ekstraksi:
-
-```text
-index.html
-README.md
-assets/
-docs/
-licenses/
-icon.svg
-manifest.webmanifest
-asset-manifest.json
-offline-manifest.json
-sw.js
-```
-
-Struktur dapat memuat berkas metadata tambahan. **Deploy pada root domain atau subdomain.** Versi web saat ini menggunakan path absolut `/assets/`; deploy di subfolder seperti `/game/` belum didukung tanpa mengubah path dan konfigurasi offline.
-
-### Pengaturan cache hosting
-
-| Berkas | Kebijakan yang disarankan |
+| Gejala | Penyebab dan solusi |
 |---|---|
-| HTML, `sw.js`, `offline-manifest.json`, `asset-manifest.json` | `Cache-Control: no-cache` |
-| JS/CSS/font yang namanya mengandung hash | `public, max-age=31536000, immutable` |
-| PNG dengan nama tetap | Revalidasi; hindari cache immutable jangka panjang |
+| Layar hitam atau kosong | Buka konsol browser. Pastikan `game.js` dan `style.css` termuat. |
+| Gambar tidak muncul | Pastikan folder `assets/` ikut terunggah lengkap dengan struktur foldernya. |
+| Game tidak bisa dibuka dari `file://` | Sebagian browser memblokir; jalankan server statis lokal. |
+| Progres hilang setelah pindah domain | Penyimpanan terikat origin. Impor berkas cadangan. |
+| Suara tidak berbunyi | Browser menunggu interaksi pengguna; klik layar sekali. |
 
-Setelah upload, periksa: semua aset termuat, teks muat di HP, summon/skill berfungsi, audio aktif setelah sentuhan, fullscreen bekerja, progres bertahan setelah reload, ekspor/impor berhasil, dan paket offline dapat dimuat ulang tanpa jaringan.
+## Kredit dan lisensi
 
-Panduan lebih lanjut tersedia di [build, deployment, dan rollback](docs/RELEASE.md). Membuat ZIP tidak otomatis memublikasikan game; pemeriksaan pada alamat hosting tetap diperlukan.
+Font Cinzel, EB Garamond, Press Start 2P, dan Work Sans digunakan di bawah SIL Open Font License. Teks lisensi tersedia di repositori sumber proyek.
 
-## 8. Offline, pembaruan, dan rollback
-
-### Menyiapkan offline pada versi web
-
-1. Buka game melalui HTTPS atau preview localhost dari build produksi.
-2. Buka **Pengaturan → Progres & offline → Unduh untuk offline**.
-3. Tunggu sampai status siap, kemudian uji reload tanpa jaringan.
-
-Unduhan penuh sekitar **54 MB** dalam satuan desimal, termasuk sepuluh medan perang dan aset menu. Browser dapat menghapus cache ketika ruang penyimpanan menipis. Versi HTML portable sudah membawa berkas lokalnya dan tidak membutuhkan unduhan offline ini.
-
-### Memperbarui game
-
-1. Ekspor progres dan simpan salinan build lama.
-2. Buat build baru, jalankan pemeriksaan, lalu upload seluruh hasil build.
-3. Setelah versi baru tersedia, muat pembaruan melalui Pengaturan saat sudah keluar dari pertempuran.
-4. Uji kembali progres dan offline pada alamat yang sama.
-
-Cache service worker memiliki versi berdasarkan isi build. Worker baru menunggu aktivasi dan tidak dipaksa mengganti permainan di tengah battle. Untuk rollback, pulihkan **seluruh build lama** beserta worker dan manifest yang sesuai; jangan mencampur sebagian berkas dari versi berbeda.
-
-## 9. Pengujian dan status verifikasi
-
-### Pemeriksaan utama
-
-```powershell
-npm.cmd test
-npm.cmd run build
-npm.cmd run test:e2e
-npm.cmd run build:html
-npm.cmd run test:html
-```
-
-`test` memeriksa aturan engine/save/economy. `test:e2e` menguji alur browser melalui preview port 4173; jangan jalankan server lain pada port tersebut. Playwright menggunakan Google Chrome terpasang (`channel: chrome`); pada lingkungan tanpa Chrome, pasang dengan `npx playwright install chrome` atau siapkan channel browser lain.
-
-### Pemeriksaan tambahan
-
-| Perintah | Tujuan |
-|---|---|
-| `npm.cmd run test:parity` | Membandingkan Koleksi/Peningkatan web dan HTML pada beberapa ukuran layar |
-| `npm.cmd run test:campaign` | Menamatkan sepuluh sektor melalui kontrol UI dan ekonomi hadiah kemenangan |
-| `npm.cmd run test:devices` | HTML offline pada Chrome/Edge Windows dan profil layar sentuh |
-| `npm.cmd run test:battle-icons` | Kontrol ikon dan tampilan battle |
-| `npm.cmd run test:soak` | Restart berulang dan combat sintetis 600 detik waktu simulasi |
-| `npm.cmd run benchmark` | Render 24 unit pada fixture benchmark |
-| `npm.cmd run preview:animation` | Contact sheet dan video animasi karakter dari aset yang tersedia |
-
-Sebagian script tambahan memerlukan dev server di port 5173; periksa script jika mengganti alamat. Laporan mentah disimpan di `artifacts/` pada proyek sumber. Untuk benchmark, `WOR_BENCH_MS` dapat memperpanjang durasi sampai 600000 ms. Simulasi 600 detik berbeda dari sesi 10 menit waktu nyata di HP.
-
-### Hasil dan batas pengujian
-
-Pada **9 Desember 2026**, versi gameplay telah melewati 173 unit test, 14 skenario browser, pemeriksaan HTML offline, serta pengujian campaign Android sampai boss terakhir. Pengguna juga mengonfirmasi fullscreen menyembunyikan bilah Chrome dan audio boss/serangan terdengar jelas.
-
-Optimasi pada Redmi 10C menghasilkan sekitar 59 FPS dalam sampel boss yang diuji. Masih mungkin ada frame lambat sesekali; hasil tersebut tidak menjamin 60 FPS pada semua HP. Profil iPhone/iPad di Chrome tidak menggantikan Safari iOS nyata. Pengujian Safari/perangkat lain, peninjauan soal oleh manusia, dan playtest balance masih diperlukan sebelum memperluas rilis.
-
-Lihat [catatan verifikasi](docs/VALIDATION.md) untuk skenario, hasil historis, dan batas pengukuran. Laporan optimasi terbaru ada di `artifacts/perf-60/report.md` pada proyek sumber.
-
-## 10. Struktur proyek
-
-| Lokasi | Isi |
-|---|---|
-| `index.html`, `src/main.js` | Dokumen dan titik masuk aplikasi |
-| `src/App.js` | Navigasi, peta, squad, koleksi, peningkatan, pengaturan, hasil |
-| `src/ui/Battle.js` | Lifecycle battle, kontrol, dialog, fullscreen |
-| `src/ui/battle-hud.js` | Pembaruan HUD saat pertempuran |
-| `src/ui/components.js`, `src/ui/dom.js` | Komponen DOM, ikon, preview, event, fokus |
-| `src/game/` | Content, engine, renderer, sprite, audio, musik, progres, soal |
-| `src/styles/` | Tampilan, tipografi, dan layout satu viewport |
-| `public/assets/` | Gambar, medan, efek, dan ilustrasi antarmuka |
-| `public/asset-manifest.json` | Ukuran, hash, asal, dan status aset |
-| `public/licenses/` | Lisensi font dan reset CSS yang ikut build |
-| `scripts/build-html.mjs` | Pembuatan paket HTML portable |
-| `scripts/build-offline.mjs` | Manifest offline dan service worker produksi |
-| `scripts/copy-documentation.mjs` | Menyertakan panduan dalam kedua build |
-| `tests/`, `scripts/test-*.mjs` | Pengujian otomatis dan pemeriksaan khusus |
-| `docs/` | Panduan rilis, kompatibilitas progres, dan catatan verifikasi |
-| `artifacts/` | Laporan, screenshot, rekaman, dan bukti pengujian lokal |
-| `HTML/`, `dist/` | Keluaran build yang dibuat ulang dari sumber |
-
-## 11. Mengatasi masalah
-
-| Masalah | Langkah pemeriksaan |
-|---|---|
-| Halaman kosong atau gambar hilang di hosting | Pastikan seluruh ZIP diekstrak, `index.html` di root, dan permintaan `/assets/` tidak 404 |
-| HTML lokal tidak terbuka dengan benar | Ekstrak ZIP dahulu, gunakan Chrome/Edge, dan pertahankan semua berkas pendamping |
-| Progres seperti hilang | Periksa browser, domain, port, mode privat, dan lokasi HTML; impor cadangan dari lokasi lama |
-| Musik/efek tidak terdengar | Sentuh tombol game, periksa volume media HP, mute tab, dan slider musik/efek di Pengaturan |
-| Battle berhenti setelah pindah aplikasi | Buka menu jeda dan lanjutkan; auto-pause memang aktif |
-| Battle meminta rotasi | Aktifkan rotasi otomatis dan putar HP ke landscape |
-| Fullscreen gagal | Coba lewat sentuhan pada menu jeda; dukungan bergantung browser dan izin halaman |
-| Offline tidak tersedia di HTTP LAN/dev server | Gunakan build produksi lewat HTTPS atau localhost |
-| Situs masih menampilkan versi lama | Periksa pembaruan di Pengaturan dan kebijakan cache; ekspor progres sebelum membersihkan data situs |
-| Gerakan tersendat | Tutup aplikasi berat, matikan hemat daya, periksa panas HP, dan coba pengurangan gerak |
-| Karakter memakai tampilan pengganti | Periksa aset dan diagnostik kegagalan aset; upload ulang build lengkap |
-
-Untuk melaporkan bug, sertakan sektor, langkah reproduksi, hasil yang diharapkan, hasil sebenarnya, model HP, browser/versi, orientasi layar, jenis paket, serta screenshot atau rekaman. Sertakan kondisi saat boss/skill/kuis jika berhubungan dengan pertempuran.
-
-## 12. Kredit dan lisensi
-
-Game awal: **manxx991**, [WAR-OF-REALMS](https://github.com/manxx991/WAR-OF-REALMS). Proyek ini merupakan remake dengan antarmuka dan gameplay yang dikembangkan dari kebutuhan proyek tersebut.
-
-Seluruh 44 PNG produksi dibuat ulang pada 5 Desember 2026 dengan imagegen: atlas karakter, medan, benteng, menu, lapisan latar, dan efek. Catatan asal dan hash ada di `public/asset-generation.json` serta `public/asset-manifest.json`; prompt dan bukti proses tersedia di `artifacts/asset-regeneration/` pada proyek sumber.
-
-Lisensi font Cinzel, EB Garamond, Work Sans, dan Press Start 2P tersedia dalam `licenses/` pada paket distribusi, bersama lisensi MIT reset CSS Preflight. Musik dan efek dibuat melalui Web Audio, tanpa rekaman pihak ketiga. Lisensi komponen tersebut tidak otomatis memberikan lisensi atas seluruh kode atau aset game; pastikan hak penggunaan sebelum mendistribusikan ulang.
-
-Game tidak menyertakan akun, backend, atau telemetri bawaan. Penyedia hosting tetap dapat mempunyai log aksesnya sendiri.
+Aset gambar dan kode permainan adalah bagian dari proyek War of Realms.
