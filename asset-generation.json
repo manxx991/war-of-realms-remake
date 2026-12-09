@@ -1,0 +1,359 @@
+{
+  "version": 3,
+  "date": "2026-12-05",
+  "method": "OpenAI built-in imagegen",
+  "assets": [
+    {
+      "file": "heroes/hero-swordsman.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/heroes/hero-swordsman.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "heroes/hero-archer.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/heroes/hero-archer.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "heroes/hero-mage.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/heroes/hero-mage.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "heroes/hero-pony.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/heroes/hero-pony.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "heroes/hero-golem.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/heroes/hero-golem.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "heroes/hero-guardian-unlock.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/heroes/hero-guardian-unlock.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "heroes/hero-druid-unlock.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/heroes/hero-druid-unlock.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "enemies/enemy-slime.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/enemies/enemy-slime.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "enemies/enemy-beast.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/enemies/enemy-beast.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "enemies/enemy-stone-guardian.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/enemies/enemy-stone-guardian.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "bosses/boss-croc.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/bosses/boss-croc.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "bosses/boss-dragon.png",
+      "type": "actor",
+      "transparent": true,
+      "source": "public/assets/bosses/boss-dragon.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "royal-ui/portraits.png",
+      "type": "portraits",
+      "transparent": true,
+      "source": "public/assets/royal-ui/portraits.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "levels/level-1.png",
+      "type": "environment",
+      "transparent": false,
+      "source": "public/assets/levels/level-1.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "levels/level-2.png",
+      "type": "environment",
+      "transparent": false,
+      "source": "public/assets/levels/level-2.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "levels/level-3.png",
+      "type": "environment",
+      "transparent": false,
+      "source": "public/assets/levels/level-3.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "levels/level-4.png",
+      "type": "environment",
+      "transparent": false,
+      "source": "public/assets/levels/level-4.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "levels/level-5.png",
+      "type": "environment",
+      "transparent": false,
+      "source": "public/assets/levels/level-5.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "levels/level-6.png",
+      "type": "environment",
+      "transparent": false,
+      "source": "public/assets/levels/level-6.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "levels/level-7.png",
+      "type": "environment",
+      "transparent": false,
+      "source": "public/assets/levels/level-7.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "levels/level-8.png",
+      "type": "environment",
+      "transparent": false,
+      "source": "public/assets/levels/level-8.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "levels/level-9.png",
+      "type": "environment",
+      "transparent": false,
+      "source": "public/assets/levels/level-9.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "levels/level-10.png",
+      "type": "environment",
+      "transparent": false,
+      "source": "public/assets/levels/level-10.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "buildings/castle-player.png",
+      "type": "castle",
+      "transparent": true,
+      "source": "public/assets/buildings/castle-player.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "buildings/castle-enemy.png",
+      "type": "castle",
+      "transparent": true,
+      "source": "public/assets/buildings/castle-enemy.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "royal-ui/gate.png",
+      "type": "ui-environment",
+      "transparent": false,
+      "source": "public/assets/royal-ui/gate.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "royal-ui/hall.png",
+      "type": "ui-environment",
+      "transparent": false,
+      "source": "public/assets/royal-ui/hall.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "royal-ui/library.png",
+      "type": "ui-environment",
+      "transparent": false,
+      "source": "public/assets/royal-ui/library.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "royal-ui/map.png",
+      "type": "ui-environment",
+      "transparent": false,
+      "source": "public/assets/royal-ui/map.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "royal-ui/map-fallback.png",
+      "type": "ui-environment",
+      "transparent": false,
+      "source": "public/assets/royal-ui/map-fallback.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "royal-ui/panel-frame.png",
+      "type": "ui-element",
+      "transparent": true,
+      "source": "public/assets/royal-ui/panel-frame.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "royal-ui/title-plaque.png",
+      "type": "ui-element",
+      "transparent": true,
+      "source": "public/assets/royal-ui/title-plaque.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "royal-ui/menu-button.png",
+      "type": "ui-element",
+      "transparent": true,
+      "source": "public/assets/royal-ui/menu-button.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "background/bg-battle-sky.png",
+      "type": "background",
+      "transparent": false,
+      "source": "public/assets/background/bg-battle-sky.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "background/bg-battle-midground.png",
+      "type": "background",
+      "transparent": true,
+      "source": "public/assets/background/bg-battle-midground.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "background/bg-battle-midground-2.png",
+      "type": "background",
+      "transparent": true,
+      "source": "public/assets/background/bg-battle-midground-2.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "background/bg-battle-ground.png",
+      "type": "background",
+      "transparent": true,
+      "source": "public/assets/background/bg-battle-ground.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "background/bg-battle-ground-2.png",
+      "type": "background",
+      "transparent": true,
+      "source": "public/assets/background/bg-battle-ground-2.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "vfx/effect-fire-rain.png",
+      "type": "vfx",
+      "transparent": true,
+      "source": "public/assets/vfx/effect-fire-rain.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "vfx/effect-heal.png",
+      "type": "vfx",
+      "transparent": true,
+      "source": "public/assets/vfx/effect-heal.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "vfx/effect-hit.png",
+      "type": "vfx",
+      "transparent": true,
+      "source": "public/assets/vfx/effect-hit.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "vfx/effect-poof.png",
+      "type": "vfx",
+      "transparent": true,
+      "source": "public/assets/vfx/effect-poof.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "vfx/projectile-arrow.png",
+      "type": "vfx",
+      "transparent": true,
+      "source": "public/assets/vfx/projectile-arrow.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    },
+    {
+      "file": "vfx/projectile-magic.png",
+      "type": "vfx",
+      "transparent": true,
+      "source": "public/assets/vfx/projectile-magic.png",
+      "promptRecord": "artifacts/asset-regeneration/all-prompts.json",
+      "status": "generated"
+    }
+  ]
+}
